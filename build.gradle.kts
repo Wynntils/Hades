@@ -7,15 +7,20 @@ plugins {
 }
 
 group = "com.wynntils.hades"
-version = "0.7.0"
+version = "0.7.1"
 
 repositories {
     mavenCentral()
 }
 
+// Minecraft runs on Java 21; newer bytecode would crash the mod on load (JitPack builds with JDK 17)
+tasks.withType<JavaCompile> {
+    options.release.set(17)
+}
+
 dependencies {
-    implementation("io.netty:netty-all:4.2.7.Final") // needs to match MC version
-    implementation("com.google.guava:guava:33.5.0-jre") // matches MC version
+    implementation("io.netty:netty-all:4.2.19.Final") // MC 1.21.11 ships 4.2.7; the mod runs on MC's copy
+    implementation("com.google.guava:guava:33.8.0-jre") // MC 1.21.11 ships 33.5.0; the mod runs on MC's copy
 }
 
 publishing {
